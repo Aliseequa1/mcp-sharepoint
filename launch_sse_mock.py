@@ -28,4 +28,10 @@ if __name__ == "__main__":
     print(f"Serveur MCP démarré sur port {port}")
     print(f"  /health → health check")
     print(f"  /sse    → endpoint Copilot Studio")
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=port,
+        proxy_headers=True,
+        forwarded_allow_ips="*",
+    )
