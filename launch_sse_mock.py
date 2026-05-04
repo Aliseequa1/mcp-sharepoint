@@ -1,13 +1,14 @@
 """
-Lance le serveur MCP DEMO en mode HTTP/SSE
-pour connexion depuis Copilot Studio / Railway.
+Lance le serveur MCP DEMO en mode HTTP/SSE pour Render / Copilot Studio.
+Lit le PORT depuis la variable d'environnement (Render l'injecte automatiquement).
 """
 import os
-import uvicorn
 from test_mock import mcp
 
+# Render injecte PORT automatiquement, défaut 8000 en local
+mcp.settings.port = int(os.environ.get("PORT", 8000))
+mcp.settings.host = "0.0.0.0"
+
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8000))
-    print(f"Serveur MCP démarré sur port {port}/sse")
-    app = mcp.sse_app()
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    print(f"Serveur MCP démarré sur port {mcp.settings.port}/sse")
+    mcp.run(transport="sse")
