@@ -1,0 +1,13 @@
+"""
+Lance le serveur MCP DEMO en mode HTTP/SSE
+pour connexion depuis Copilot Studio / Railway.
+"""
+import os
+import uvicorn
+from test_mock import mcp
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Serveur MCP démarré sur port {port}/sse")
+    app = mcp.sse_app()
+    uvicorn.run(app, host="0.0.0.0", port=port)

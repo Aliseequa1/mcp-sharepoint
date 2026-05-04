@@ -1,0 +1,4 @@
+mcp[cli]
+msal
+requests
+python-dotenv
